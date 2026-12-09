@@ -25,11 +25,11 @@ export function HomeSection({
     .join(" ");
 
   return (
-    <section id={id} className={sectionClassName}>
-      <RootContainer className="py-16 sm:py-20 lg:py-24">
+    <div data-section={id} className={sectionClassName}>
+      <RootContainer className="py-10 sm:py-12 lg:py-14">
         {children}
       </RootContainer>
-    </section>
+    </div>
   );
 }
 

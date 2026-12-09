@@ -1,6 +1,7 @@
 export type ProjectStatus =
   | "Completed"
-  | "In development";
+  | "In development"
+  | "In progress";
 
 export type Project = {
   title: string;
@@ -9,11 +10,76 @@ export type Project = {
   status: ProjectStatus;
   summary: string;
   technologies: string[];
+  image?: {
+    src: string;
+    alt: string;
+  };
   githubUrl?: string;
   liveUrl?: string;
 };
 
 export const featuredProjects: Project[] = [
+   {
+    title: "Expense Reimbursement",
+    category: "Full-stack web application",
+    year: "2026",
+    status: "In progress",
+    summary:
+      "An internal web application for managing employee reimbursements. Employees submit claims with receipts, managers approve or reject them, and finance teams record payments and review monthly totals.",
+    technologies: ["Spring Boot", "PostgreSQL", "React", "TypeScript"],
+  },
+  {
+    title: "DX Monitoring System",
+    category: "Full-stack web application",
+    year: "2026",
+    status: "In progress",
+    summary:
+      "A centralized dashboard for SMD assembly lines that brings together production insights, PCB traceability, and shop-floor monitoring. It helps teams evaluate KPIs, target attainment, and output trends, monitor line conditions, machine status, and work in progress (WIP), and investigate quality issues using PCB histories that include machines visited, process timestamps, and inspection results.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "SQL Server",
+    ],
+  },
+  {
+    title: "DX Universal Data Logger — Frontend",
+    category: "Web application",
+    year: "2026",
+    status: "Completed",
+    summary:
+      "A web console for configuring PLC connections and data collection rules, deploying configurations to edge devices, and monitoring device health and data transmissions.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+  },
+  {
+    title: "DX Universal Data Logger — Web Backend",
+    category: "REST API",
+    year: "2026",
+    status: "Completed",
+    summary:
+      "A REST API that manages user access, industrial assets, and versioned PLC configurations. It provides monitoring data for the web console and exposes raw PLC readings to other applications.",
+    technologies: ["Node.js", "Express.js", "Sequelize", "SQL Server"],
+  },
+  {
+    title: "DX Universal Data Logger — Edge Backend",
+    category: "Edge ingestion service",
+    year: "2026",
+    status: "Completed",
+    summary:
+      "A device-facing API that activates and authenticates edge devices, delivers their assigned configurations, and stores raw PLC data batches, heartbeats, and device logs.",
+    technologies: ["Node.js", "Express.js", "Sequelize", "SQL Server"],
+  },
+  {
+    title: "DX Universal Data Logger — Node-RED Collector",
+    category: "Industrial edge application",
+    year: "2026",
+    status: "Completed",
+    summary:
+      "An edge application that reads Omron and Keyence PLCs using scheduled or change-triggered collection. It buffers readings in SQLite and sends them to the server in batches, retrying failed transmissions.",
+    technologies: ["Node-RED", "JavaScript", "SQLite", "Omron FINS", "Keyence TCP"],
+  },
   {
     title: "Soundify",
     category: "Full-stack web application",

@@ -8,7 +8,7 @@ export function RootContainer({
   className = "",
 }: RootContainerProps) {
   const containerClassName = [
-    "mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10",
+    "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14",
     className,
   ]
     .filter(Boolean)

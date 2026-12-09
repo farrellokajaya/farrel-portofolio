@@ -14,11 +14,11 @@ export const experienceItems: ExperienceItem[] = [
     type: "Internship",
     period: "August 2026 - Present",
     summary:
-      "Supporting digital transformation initiatives in Production Engineering, with a focus on machine data acquisition and production monitoring.",
+      "Contributing to digital transformation in Production Engineering by developing tools for PLC data collection and SMD assembly line monitoring.",
     highlights: [
-      "Researching machine communication protocols and available data sources to support automated data collection.",
-      "Developing a production monitoring dashboard prototype based on input from the engineering team.",
-      "Testing data pipelines using Python, Node.js, and Microsoft SQL Server.",
+      "Contributed to DX Universal Data Logger, which combines a web console and REST APIs for configuring PLC data collection, deploying configurations to edge devices, and monitoring device health.",
+      "Worked on a Node-RED pipeline that reads data from Omron and Keyence PLCs, buffers readings in SQLite, and sends batches to an ingestion API backed by SQL Server.",
+      "Contributing to DX Monitoring System, a dashboard that tracks SMD line KPIs, target attainment, output, machine status, and work in progress. It also helps teams investigate quality issues through PCB process and inspection histories.",
     ],
   },
   {

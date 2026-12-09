@@ -27,52 +27,53 @@ const heroSocialLinks = [
 
 export function HeroSection() {
   return (
-    <section
-      id="home"
-      className="border-b border-border bg-background text-foreground"
-    >
-      <RootContainer className="flex min-h-[calc(100svh-4rem)] items-center py-16 sm:py-20 lg:py-24">
-        <div className="min-w-0 max-w-3xl">
-          <div className="mb-8 flex min-w-0 items-start gap-2 text-sm text-muted-foreground">
+    <div data-section="home" className="bg-background text-foreground">
+      <RootContainer className="flex min-h-[inherit] flex-col justify-between gap-8 py-8 sm:py-10 lg:py-12">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            Personal portfolio
+          </p>
+
+          <p className="inline-flex max-w-lg items-start gap-2 self-start rounded-control border border-border bg-surface px-4 py-2 text-sm leading-6 text-muted-foreground">
             <span
-              className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500"
               aria-hidden="true"
+              className="mt-2 size-2 shrink-0 rounded-full bg-accent"
             />
+            <span>{profileContent.availability}</span>
+          </p>
+        </div>
 
-            <span className="min-w-0 break-words [overflow-wrap:anywhere]">
-              {profileContent.availability}
-            </span>
-          </div>
-
-          <p className="mb-3 text-base text-muted-foreground">
+        <div className="min-w-0">
+          <p className="mb-5 text-base text-muted-foreground">
             Hello, I&apos;m
           </p>
 
-          <h1 className="break-words text-balance text-4xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">
+          <h1 className="break-words text-balance text-[clamp(3.5rem,9vw,9.5rem)] leading-[0.92] font-semibold tracking-[-0.065em] [overflow-wrap:anywhere]">
             {siteConfig.name}
           </h1>
 
-          <h2 className="mt-4 break-words text-balance text-xl font-medium text-foreground/80 [overflow-wrap:anywhere] sm:text-2xl">
-            {siteConfig.headline}
-          </h2>
+          <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-2 lg:gap-16">
+            <p className="max-w-xl break-words text-[clamp(1.25rem,2.2vw,2.25rem)] leading-tight font-medium tracking-tight [overflow-wrap:anywhere]">
+              {siteConfig.headline}
+            </p>
 
-          <p className="mt-6 max-w-2xl break-words text-pretty text-base leading-8 text-muted-foreground [overflow-wrap:anywhere] sm:text-lg">
-            {profileContent.heroSummary}
-          </p>
+            <p className="max-w-xl break-words text-base leading-8 text-muted-foreground [overflow-wrap:anywhere] sm:text-lg">
+              {profileContent.heroSummary}
+            </p>
+          </div>
+        </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="flex flex-col gap-8 border-t border-border pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="#projects"
               className={getButtonLinkClassName({
-                variant: "secondary",
+                variant: "primary",
+                radius: "full",
               })}
             >
               <span>View Projects</span>
-
-              <ArrowDown
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0"
-              />
+              <ArrowDown aria-hidden="true" className="size-4 shrink-0" />
             </Link>
 
             <a
@@ -80,52 +81,34 @@ export function HeroSection() {
               download
               className={getButtonLinkClassName({
                 variant: "secondary",
+                radius: "full",
               })}
             >
-              <Download
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0"
-              />
-
+              <Download aria-hidden="true" className="size-4 shrink-0" />
               <span>Download CV</span>
             </a>
           </div>
 
-          <div className="mt-8 flex min-w-0 flex-wrap items-center gap-x-6 gap-y-4 text-sm text-muted-foreground">
-            {heroSocialLinks.map(
-              (socialLink) => {
-                const Icon =
-                  socialLink.icon;
+          <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground lg:justify-end">
+            {heroSocialLinks.map((socialLink) => {
+              const Icon = socialLink.icon;
 
-                return (
-                  <a
-                    key={socialLink.label}
-                    href={socialLink.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-control transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                  >
-                    <Icon
-                      aria-hidden="true"
-                      className="h-5 w-5 shrink-0"
-                    />
+              return (
+                <a
+                  key={socialLink.label}
+                  href={socialLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-control transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <span>{socialLink.label}</span>
+                </a>
+              );
+            })}
 
-                    <span>
-                      {socialLink.label}
-                    </span>
-                  </a>
-                );
-              },
-            )}
-
-            <span className="hidden h-4 w-px bg-border-strong sm:block" />
-
-            <span className="inline-flex min-w-0 items-start gap-2">
-              <MapPin
-                aria-hidden="true"
-                className="mt-0.5 h-4 w-4 shrink-0"
-              />
-
+            <span className="inline-flex min-w-0 items-center gap-2">
+              <MapPin aria-hidden="true" className="size-4 shrink-0" />
               <span className="break-words [overflow-wrap:anywhere]">
                 {siteConfig.location}
               </span>
@@ -133,6 +116,6 @@ export function HeroSection() {
           </div>
         </div>
       </RootContainer>
-    </section>
+    </div>
   );
 }

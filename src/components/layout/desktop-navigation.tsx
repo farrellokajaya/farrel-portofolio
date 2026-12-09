@@ -38,8 +38,8 @@ export function DesktopNavigation() {
                   "inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors 2xl:px-4",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   isActive
-                    ? "bg-surface text-foreground"
-                    : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:bg-background hover:text-foreground",
                 ].join(" ")}
               >
                 {item.label}
