@@ -1,6 +1,7 @@
 import { siteConfig } from "@/data/site-config";
 
 export type ProfileDetail = {
+  id: string;
   label: string;
   value: string;
 };
@@ -30,18 +31,22 @@ export const profileContent = {
 
 export const profileDetails: readonly ProfileDetail[] = [
   {
+    id: "status",
     label: "Status",
     value: siteConfig.status,
   },
   {
+    id: "web-developer-intern",
     label: "Experience",
     value: "Web Developer Intern",
   },
   {
-  label: "Experience",
-  value: "Digital Transformation & Web Development",
+    id: "digital-transformation",
+    label: "Experience",
+    value: "Digital Transformation & Web Development",
   },
   {
+    id: "focus",
     label: "Focus",
     value: "Web Development & Data",
   },

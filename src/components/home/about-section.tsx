@@ -20,25 +20,25 @@ export function AboutSection() {
             width={180}
             height={225}
             sizes="(max-width: 639px) 140px, (max-width: 1023px) 160px, 180px"
-            className="aspect-[4/5] h-auto w-[140px] rounded-xl border border-neutral-200 object-cover object-top sm:w-[160px] lg:w-[180px] dark:border-neutral-800"
+            className="aspect-[4/5] h-auto w-[140px] rounded-xl border border-border object-cover object-top sm:w-[160px] lg:w-[180px]"
           />
         </div>
 
         <div className="max-w-3xl">
-          <div className="space-y-5 text-base leading-8 text-neutral-600 dark:text-neutral-400 sm:text-lg">
+          <div className="space-y-5 text-base leading-8 text-muted-foreground sm:text-lg">
             {profileContent.aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
-          <dl className="mt-8 grid gap-6 border-t border-neutral-200 pt-6 sm:grid-cols-3 dark:border-neutral-800">
+          <dl className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
             {profileDetails.map((detail) => (
-              <div key={detail.label}>
-                <dt className="text-sm text-neutral-500 dark:text-neutral-500">
+              <div key={detail.id}>
+                <dt className="text-sm text-muted-foreground">
                   {detail.label}
                 </dt>
 
-                <dd className="mt-1 text-sm font-medium text-neutral-900 dark:text-neutral-200">
+                <dd className="mt-1 text-sm font-medium text-foreground">
                   {detail.value}
                 </dd>
               </div>

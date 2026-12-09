@@ -14,13 +14,13 @@ export function SkillsSection() {
         {skillGroups.map((group) => (
           <div
             key={group.category}
-            className="grid gap-3 border-b border-neutral-200 py-6 dark:border-neutral-800 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 sm:py-7"
+            className="grid gap-3 border-b border-border py-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 sm:py-7"
           >
-            <dt className="font-medium text-neutral-900 dark:text-neutral-200">
+            <dt className="font-medium text-foreground">
               {group.category}
             </dt>
 
-            <dd className="break-words leading-7 text-neutral-600 [overflow-wrap:anywhere] dark:text-neutral-400">
+            <dd className="break-words leading-7 text-muted-foreground [overflow-wrap:anywhere]">
               {group.skills.join(" · ")}
             </dd>
           </div>
