@@ -16,9 +16,10 @@ export const experienceItems: ExperienceItem[] = [
     summary:
       "Contributing to digital transformation in Production Engineering by developing tools for PLC data collection and SMD assembly line monitoring.",
     highlights: [
-      "Contributed to DX Universal Data Logger, which combines a web console and REST APIs for configuring PLC data collection, deploying configurations to edge devices, and monitoring device health.",
+      "Contributed to DX Universal Data Logger, which automatically collects data from PLCs and shared folders and sends it to the DX database. The system includes a web console and REST APIs for configuring PLC data collection, deploying configurations to edge devices, and monitoring device health.",
       "Worked on a Node-RED pipeline that reads data from Omron and Keyence PLCs, buffers readings in SQLite, and sends batches to an ingestion API backed by SQL Server.",
-      "Contributing to DX Monitoring System, a dashboard that tracks SMD line KPIs, target attainment, output, machine status, and work in progress. It also helps teams investigate quality issues through PCB process and inspection histories.",
+      "Built DX Monitoring System, a dashboard that tracks SMD line KPIs, target attainment, output, machine status, and work in progress. It also helps teams investigate quality issues through PCB process and inspection histories.",
+      "Built a robotic process automation (RPA) solution to extract data from machine applications.",
     ],
   },
   {
